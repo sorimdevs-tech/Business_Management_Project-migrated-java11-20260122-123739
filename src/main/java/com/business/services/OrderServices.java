@@ -22,8 +22,8 @@ public class OrderServices
 		return list;
 	}
 	//save Order
-	public void saveOrder(Orders order)
-	{
+	public void saveOrder(Orders order) {
+        Objects.requireNonNull(order, "order cannot be null");
 		this.orderRepository.save(order);
 	}
 	

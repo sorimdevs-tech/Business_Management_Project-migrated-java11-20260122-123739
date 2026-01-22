@@ -14,7 +14,7 @@ public class Exceptions
 	@ExceptionHandler(value=Exception.class) 
 	public String handler()
 	{
-		System.out.println("Exception Handled....!!!!");
+		System.out.println // TODO: Consider using a logging framework like SLF4J("Exception Handled....!!!!");
 		return "exception"; 
 	}
 

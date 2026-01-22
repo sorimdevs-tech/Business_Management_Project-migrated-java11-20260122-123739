@@ -23,8 +23,8 @@ public class HomeController
 	}
 
 	@GetMapping("/products")
-	public String products( Model model)
-	{ 
+	public String products( Model model) {
+        Objects.requireNonNull(model, "model cannot be null"); 
 		List<Product> allProducts = this.productServices.getAllProducts();
 		model.addAttribute("products", allProducts);
 		return "Products";

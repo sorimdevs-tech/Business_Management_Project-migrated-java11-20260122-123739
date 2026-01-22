@@ -17,9 +17,9 @@ public class UserController
 	private UserServices services;
 
 	@PostMapping("/addingUser")
-	public String  addUser(@ModelAttribute User user)
-	{
-		System.out.println(user);
+	public String addUser(@ModelAttribute User user) {
+        Objects.requireNonNull(user, "user cannot be null");
+		System.out.println // TODO: Consider using a logging framework like SLF4J(user);
 		this.services.addUser(user);
 		return "redirect:/admin/services";
 	}

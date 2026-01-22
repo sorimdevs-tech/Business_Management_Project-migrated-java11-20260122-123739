@@ -31,15 +31,15 @@ public class UserServices
 	}
 	
 	//Get Single User By Email
-	public User getUserByEmail(String email)
-	{
+	public User getUserByEmail(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
 	 User user=	this.userRepository.findUserByUemail(email);
 	 return user;
 	}
 	
 	//Update
-	public void updateUser(User user,int id)
-	{
+	public void updateUser(User user,int id) {
+        Objects.requireNonNull(user, "user cannot be null");
 		user.setU_id(id);
 		 this.userRepository.save(user);
 	}
@@ -56,8 +56,8 @@ public class UserServices
 	this.userRepository.save(user);
 	}
 	
-	public boolean validateLoginCredentials(String email,String password)
-	{
+	public boolean validateLoginCredentials(String email,String password) {
+        Objects.requireNonNull(password, "password cannot be null");
 		List<User> users = (List<User>) this.userRepository.findAll();
 		for(User u:users)
 		{

@@ -15,8 +15,8 @@ public class ProductServices
 	private ProductRepository productRepository;
 
 	//add Product
-	public void addProduct(Product p)
-	{
+	public void addProduct(Product p) {
+        Objects.requireNonNull(p, "p cannot be null");
 		this.productRepository.save(p);
 	}
 
@@ -55,8 +55,8 @@ public class ProductServices
 	}
 
 	//Get Product By Name
-	public Product getProductByName(String name)
-	{
+	public Product getProductByName(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
 		
 		Product product= this.productRepository.findByPname(name);
 		if(product!=null)

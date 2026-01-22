@@ -28,8 +28,8 @@ public class AdminServices
 		return admin;
 	}
 //Update Admin
-	public void update(Admin admin ,int id)
-	{
+	public void update(Admin admin ,int id) {
+        Objects.requireNonNull(admin, "admin cannot be null");
 		for (Admin ad : getAll()) 
 		{
 			if(ad.getAdminId()==id)
@@ -52,8 +52,9 @@ public class AdminServices
 	}
 	
 	//Validating Admin login
-	public boolean validateAdminCredentials(String email,String password)
-	{
+	public boolean validateAdminCredentials(String email,String password) {
+        Objects.requireNonNull(password, "password cannot be null");
+        Objects.requireNonNull(email, "email cannot be null");
 		Admin admin=adminRepository.findByAdminEmail(email);
 		if(admin!=null && admin.getAdminPassword().equals(password))
 		{

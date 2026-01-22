@@ -22,8 +22,8 @@ public class ProductController
 
 	//	AddProduct
 	@PostMapping("/addingProduct")
-	public String addProduct(@ModelAttribute Product product)
-	{
+	public String addProduct(@ModelAttribute Product product) {
+        Objects.requireNonNull(product, "product cannot be null");
 
 		this.productServices.addProduct(product);
 		return "redirect:/admin/services";
